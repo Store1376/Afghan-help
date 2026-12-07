@@ -40,7 +40,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <p data-i="intro">Afghan Help یک طرح کمک‌رسانی برای پشتیبانی از پروژه‌های آب آشامیدنی در مناطق محروم افغانستان است؛ از حفر چاه تا نصب پمپ و سیستم‌های خورشیدی.</p>
 <a class="btn" href="#projects" data-i="viewProjects">دیدن پروژه‌ها</a>
 </div><div class="hero-card"><div class="drop">💧</div><strong data-i="heroQuote">آب پاک، حق همه است</strong><p style="text-align:center;color:#c9c1b1" data-i="heroSub">کمک شما می‌تواند دسترسی یک جامعه به آب آشامیدنی را بهتر کند.</p></div></div></div>
-<div class="wrap stats"><div class="stat"><b>—</b><span data-i="stat1">کمک‌های تأییدشده</span></div><div class="stat"><b>—</b><span data-i="stat2">پروژه‌های تکمیل‌شده</span></div><div class="stat"><b>۳۴</b><span data-i="stat3">ولایت در سراسر افغانستان</span></div></div>
+<div class="wrap stats"><div class="stat"><b id="totalDonations">در حال بارگذاری…</b><span data-i="stat1">کمک‌های تأییدشده (افغانی)</span></div><div class="stat"><b>—</b><span data-i="stat2">پروژه‌های تکمیل‌شده</span></div><div class="stat"><b>۳۴</b><span data-i="stat3">ولایت در سراسر افغانستان</span></div></div>
 <section id="projects"><div class="wrap"><div class="section-head"><div><h2 data-i="projectsTitle">پروژه‌های آب‌رسانی</h2><p data-i="projectsSub">نمونه‌های نمایشی؛ اطلاعات واقعی پس از بررسی منتشر می‌شود.</p></div></div>
 <div class="cards">
 <article class="card"><div class="art">🕳️</div><div class="card-body"><span class="tag" data-i="type1">حفر چاه</span><h3 data-i="p1">چاه آب برای روستای نیازمند</h3><p data-i="desc1">حمایت از بررسی محل و حفر چاه آب آشامیدنی.</p><div class="progress"><i></i></div><div class="money"><span data-i="target">هدف: پس از برآورد</span><span data-i="raised">جمع‌آوری: هنوز آغاز نشده</span></div></div></article>
@@ -65,4 +65,31 @@ en:{tagline:"Clean Water, Better Life",navProjects:"Projects",navHow:"How to hel
 function setLang(l){let d=dict[l];document.documentElement.lang=l;document.documentElement.dir=l==="en"?"ltr":"rtl";document.querySelectorAll("[data-i]").forEach(e=>{let k=e.dataset.i;if(d[k])e.textContent=d[k]});}
 document.getElementById("lang").addEventListener("change",e=>setLang(e.target.value));
 function openDonate(){document.getElementById("modal").classList.add("show")}function closeDonate(){document.getElementById("modal").classList.remove("show")}
+
+// مجموع کمک‌های تأییدشده از Supabase؛ این کلید عمومی است و دسترسی نوشتن ندارد.
+const SUPABASE_URL = "https://onqzxpqdoxvxxjfcttyw.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_fgUrU1Gx6CajmDKQjGRDOw_3A3fjh-0";
+async function loadVerifiedDonations(){
+  const display = document.getElementById("totalDonations");
+  try {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_total_donations`, {
+      method: "POST",
+      headers: {
+        "apikey": SUPABASE_PUBLISHABLE_KEY,
+        "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+        "Content-Type": "application/json"
+      },
+      body: "{}"
+    });
+    if (!response.ok) throw new Error("Could not load verified donations");
+    const total = await response.json();
+    if (typeof total !== "number" || !Number.isFinite(total)) throw new Error("Invalid total");
+    display.textContent = new Intl.NumberFormat("fa-AF", {maximumFractionDigits: 2}).format(total) + " افغانی";
+  } catch (error) {
+    display.textContent = "فعلاً در دسترس نیست";
+    console.error(error);
+  }
+}
+loadVerifiedDonations();
+setInterval(loadVerifiedDonations, 60000);
 </script></body></html>
