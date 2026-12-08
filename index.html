@@ -1,247 +1,124 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Afghan Help | افغان هیلپ</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0d">
+<title>Afghan Help Investment</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#0b0b0b;color:#fff;
- font-family:Tahoma,Arial,sans-serif;line-height:1.9
-}
-header{
- text-align:center;padding:25px 10px;
- background:#151515;border-bottom:1px solid #bd9746
-}
-.logo{font-size:32px;color:#e8c46b;font-weight:bold}
-header p{color:#bbb;margin:3px}
-nav{
- display:flex;justify-content:center;gap:20px;
- flex-wrap:wrap;padding:13px;background:#191919
-}
-nav a{color:#e8c46b;text-decoration:none;font-size:14px}
-.hero{
- text-align:center;padding:50px 15px;
- background:linear-gradient(130deg,#171717,#382a0e)
-}
-.hero h1{color:#e8c46b;font-size:25px}
-.hero p{color:#ddd}
-.container{max-width:850px;margin:auto;padding:20px 15px}
-h2{color:#e8c46b;text-align:center}
-.card{
- background:#181818;border:1px solid #514126;
- padding:20px;border-radius:12px;margin-bottom:20px
-}
-.card h3{color:#e8c46b}
-.stats{
- display:grid;grid-template-columns:repeat(3,1fr);gap:10px
-}
-.stat{
- background:#292317;padding:12px;text-align:center;
- border-radius:8px
-}
-.stat strong{display:block;color:#edc76c;font-size:19px}
-.stat span{font-size:12px;color:#ccc}
-.progress{
- height:13px;background:#444;border-radius:20px;
- overflow:hidden;margin-top:15px
-}
-.progress div{height:100%;width:0;background:#e8bd57}
-.btn{
- background:#dfb653;color:#111;border:0;
- padding:12px 20px;border-radius:7px;
- font-weight:bold;cursor:pointer;font-family:inherit
-}
-.copy-row{
- display:flex;align-items:center;justify-content:space-between;
- gap:10px;flex-wrap:wrap;background:#292317;
- padding:12px;border-radius:8px;margin:12px 0
-}
-.copy-row strong{direction:ltr}
-input,select,textarea{
- width:100%;padding:13px;background:#101010;
- border:1px solid #68542c;color:white;
- border-radius:7px;font-family:inherit
-}
-form{display:grid;gap:13px}
-.notice{
- background:#292317;padding:12px;border-right:3px solid #dfb653;
- color:#ddd;font-size:13px;border-radius:5px
-}
-.info{color:#bbb;font-size:13px}
-footer{
- text-align:center;background:#151515;padding:25px;
- color:#aaa;border-top:1px solid #594827
-}
-footer strong{color:#e8c46b}
-@media(max-width:550px){
- .stats{grid-template-columns:1fr}
- .hero h1{font-size:21px}
-}
+:root{--bg:#090a0c;--panel:#141519;--panel2:#1b1c21;--gold:#d7ad55;--gold2:#f0d48e;--muted:#a7a7ad;--line:#2a2b30;--green:#62c99a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#302516 0,transparent 32%),var(--bg);color:#f6f3ec;font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+header{position:sticky;top:0;z-index:5;background:#0b0b0deF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{max-width:1100px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:900;letter-spacing:.4px;color:var(--gold2);font-size:18px}.brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:2px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:#f8f4e9;background:var(--panel2)}
+button.primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17130b;border:0;font-weight:800}
+button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:1100px;margin:28px auto;padding:0 18px 50px}
+.hero{padding:28px 24px;border:1px solid #5c4828;border-radius:22px;background:linear-gradient(120deg,#211b11,#121316 65%);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:bold;letter-spacing:1px}.hero h1{margin:5px 0;font-size:clamp(25px,5vw,38px)}.hero p{margin:4px 0;color:#c4c0b7;max-width:590px}
+.pill{border:1px solid #70572c;color:var(--gold2);padding:7px 12px;border-radius:99px;font-size:12px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0}
+.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:17px;min-width:0}
+.metric-label{font-size:12px;color:var(--muted)}.metric{font-size:24px;font-weight:800;margin-top:7px;overflow-wrap:anywhere}.gold{color:var(--gold2)}
+.section{margin-top:25px}.section h2{font-size:18px;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}
+input,select{width:100%;background:#0d0e11;color:white;border:1px solid #34353b;border-radius:11px;padding:12px;font:inherit;outline:none}
+input:focus,select:focus{border-color:var(--gold)}
+.result{background:#0e100f;border:1px solid #35463c;border-radius:13px;padding:14px;margin-top:12px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:7px 0}
+.muted{color:var(--muted);font-size:12px}
+.notice{border:1px solid #6b5129;background:#211b11;color:#e7d7b5;padding:13px 15px;border-radius:13px;font-size:12px;margin-top:16px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button.active{border-color:var(--gold);color:var(--gold2);background:#241e13}
+.panel{display:none}.panel.active{display:block}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:right;padding:10px 7px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:normal}
+footer{text-align:center;color:#777982;font-size:11px;padding:22px;border-top:1px solid var(--line)}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.metric{font-size:20px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.card{padding:13px}}
 </style>
 </head>
 <body>
-
-<header>
- <div class="logo">افغان هیلپ</div>
- <strong>AFGHAN HELP</strong>
- <p>همکاری برای آبادی و کمک به مردم افغانستان</p>
-</header>
-
-<nav>
- <a href="#home">خانه</a>
- <a href="#projects">پروژه‌ها</a>
- <a href="#payment">روش پرداخت</a>
- <a href="#donate">ثبت کمک</a>
- <a href="#about">درباره ما</a>
-</nav>
-
-<section class="hero" id="home">
- <h1>با هم، برای افغانستان آباد</h1>
- <p>کمک‌های شما می‌تواند زندگی خانواده‌های نیازمند را تغییر دهد.</p>
- <a href="#projects" class="btn">مشاهده پروژه‌ها</a>
+<header><div class="nav"><div class="brand">AFGHAN HELP <small>INVESTMENT</small></div><span class="pill">نسخه آزمایشی رابط کاربری</span></div></header>
+<main>
+<section class="hero">
+ <div><div class="eyebrow">مدیریت دارایی دیجیتال</div><h1>به افغان هیلپ خوش آمدید</h1><p>نمای کلی حساب، محاسبه‌گر بازده فرضی و پیگیری درخواست‌ها در یک داشبورد ساده.</p></div>
+ <div class="pill">شبکه موردنظر: USDT · TRC20</div>
 </section>
-
-<main class="container">
-
-<section id="projects">
- <h2>پروژه فعال کمک‌رسانی</h2>
- <div class="card">
-  <h3>حفر یک حلقه چاه آب آشامیدنی در برچی</h3>
-  <p class="info">ولایت: کابل | منطقه: برچی</p>
-  <p>
-   فراهم کردن آب آشامیدنی سالم برای خانواده‌های نیازمند.
-  </p>
-
-  <div class="stats">
-   <div class="stat">
-    <strong>۷۰۰٬۰۰۰</strong>
-    <span>هدف جمع‌آوری (افغانی)</span>
+<div class="grid">
+ <div class="card"><div class="metric-label">موجودی حساب آزمایشی</div><div class="metric gold" id="balance">500.00 USDT</div></div>
+ <div class="card"><div class="metric-label">سرمایه نمونه</div><div class="metric" id="capital">500.00 USDT</div></div>
+ <div class="card"><div class="metric-label">محاسبه یک روز (۲٪)</div><div class="metric" id="daily">10.00 USDT</div></div>
+ <div class="card"><div class="metric-label">سود فرضی ۳۰ روز</div><div class="metric" id="monthly">300.00 USDT</div></div>
+</div>
+<div class="tabs">
+ <button class="active" data-tab="calc">محاسبه‌گر</button>
+ <button data-tab="deposit">واریز تتر</button>
+ <button data-tab="withdraw">برداشت تتر</button>
+ <button data-tab="history">تاریخچه</button>
+ <button data-tab="admin">مدیریت</button>
+</div>
+<section class="panel active" id="calc">
+ <div class="cols">
+  <div class="card">
+   <h2>محاسبه‌گر روزانه</h2>
+   <label for="amount">مبلغ فرضی (USDT)</label><input id="amount" type="number" min="0" step="0.01" value="500">
+   <label for="days">تعداد روز</label><input id="days" type="number" min="1" max="3650" value="30">
+   <div class="result">
+    <div class="row"><span class="muted">بازده فرضی روزانه با نرخ ورودی ۲٪</span><b id="outDaily">10.00 USDT</b></div>
+    <div class="row"><span class="muted">مجموع فرضی در مدت انتخابی (سود ساده)</span><b class="gold" id="outProfit">300.00 USDT</b></div>
+    <div class="row"><span>اصل مبلغ + محاسبه فرضی</span><b id="outTotal">800.00 USDT</b></div>
    </div>
-   <div class="stat">
-    <strong id="collected">۰</strong>
-    <span>کمک تأییدشده</span>
-   </div>
-   <div class="stat">
-    <strong id="remaining">۷۰۰٬۰۰۰</strong>
-    <span>باقی‌مانده</span>
-   </div>
+   <p class="muted">این فقط ماشین‌حساب است؛ سود واقعی، تعهد پرداخت یا موجودی قابل برداشت ایجاد نمی‌کند.</p>
   </div>
-
-  <div class="progress"><div id="progressBar"></div></div>
-  <p class="info" id="progressText">پیشرفت پروژه: ۰٪</p>
-  <p class="notice">وضعیت: در انتظار تأمین کمک مالی</p>
- </div>
-</section>
-
-<section id="payment">
- <h2>مشخصات حساب دریافت کمک</h2>
- <div class="card">
-  <p>نام صاحب حساب:</p>
-  <h3>Shakiba Sediqi</h3>
-
-  <p>شماره حساب HesabPay:</p>
-  <div class="copy-row">
-   <strong>791086031</strong>
-   <button class="btn" onclick="copyNumber()">کپی شماره</button>
+  <div class="card">
+   <h2>روش محاسبه</h2>
+   <p>سود فرضی روزانه = مبلغ نمونه × ۰٫۰۲</p>
+   <p>مجموع دوره = سود روزانه × تعداد روز</p>
+   <div class="notice">نرخ ۲٪ روزانه بسیار پرریسک و غیرمعمول است. هیچ سودی در این نسخه تضمین یا به حساب کاربر اضافه نمی‌شود. پیش از دریافت پول واقعی باید منبع درآمد، توان پرداخت، مجوزها و شرایط قانونی مستقل بررسی شوند.</div>
   </div>
-
-  <p>شماره موبایل:</p>
-  <div class="copy-row">
-   <strong>791086031</strong>
-   <button class="btn" onclick="copyNumber()">کپی شماره</button>
-  </div>
-
-  <p class="notice">
-   لطفاً پیش از پرداخت، نام صاحب حساب و شماره را در برنامه پرداخت خود بررسی کنید.
-   پرداخت‌ها فقط پس از بررسی و تأیید مدیر در مجموع کمک‌ها محاسبه می‌شوند.
-  </p>
  </div>
 </section>
-
-<section id="donate">
- <h2>ثبت کمک مالی</h2>
- <div class="card">
-  <form id="donationForm">
-   <input id="name" placeholder="نام کمک‌کننده" required>
-   <input id="phone" type="tel" placeholder="شماره تماس" required>
-   <input id="amount" type="number" min="1"
-    placeholder="مبلغ کمک به افغانی" required>
-   <select id="project">
-    <option value="well-barchi">چاه آب آشامیدنی برچی</option>
-   </select>
-   <input id="reference" placeholder="شماره پیگیری پرداخت (در صورت وجود)">
-   <textarea id="receipt" rows="3"
-    placeholder="توضیحات یا مشخصات رسید پرداخت"></textarea>
-   <button class="btn" type="submit">ارسال درخواست کمک</button>
-  </form>
-  <p id="message" class="notice" hidden></p>
-  <p class="info">
-   این فرم فعلاً درخواست را فقط در همین صفحه بررسی می‌کند.
-   تا زمان اتصال سرور، اطلاعات به مدیر ارسال یا ذخیره نمی‌شود.
-  </p>
- </div>
+<section class="panel" id="deposit">
+ <div class="card"><h2>واریز USDT · TRC20</h2><p>این بخش در نسخه آزمایشی فقط نمایشی است.</p>
+ <label>مبلغ موردنظر (USDT)</label><input type="number" min="0" placeholder="مثلاً 100" disabled>
+ <label>آدرس دریافت</label><input value="پس از راه‌اندازی کیف پول امن نمایش داده می‌شود" disabled>
+ <div class="notice">فعلاً هیچ آدرس کیف پولی ارائه نمی‌شود و پولی ارسال نکنید. اتصال بلاک‌چین، پایش تأییدها و حسابداری امن هنوز راه‌اندازی نشده است.</div>
+ <div class="actions"><button disabled>ثبت واریز واقعی غیرفعال است</button></div></div>
 </section>
-
-<section id="about">
- <h2>درباره افغان هیلپ</h2>
- <div class="card">
-  <p>
-   افغان هیلپ پلتفرمی برای معرفی پروژه‌های خیریه و
-   کمک‌رسانی در سراسر افغانستان است.
-  </p>
-  <p>
-   هدف ما شفافیت در جمع‌آوری کمک‌ها و حمایت از
-   پروژه‌های مورد نیاز مردم است.
-  </p>
- </div>
+<section class="panel" id="withdraw">
+ <div class="card"><h2>درخواست برداشت USDT · TRC20</h2>
+ <label>آدرس کیف پول مقصد</label><input placeholder="T... " disabled>
+ <label>مبلغ برداشت (USDT)</label><input type="number" placeholder="مبلغ" disabled>
+ <div class="notice">برداشت واقعی غیرفعال است. هیچ درخواست یا پرداختی در شبکه ثبت نمی‌شود تا احراز هویت، کنترل‌های امنیتی و زیرساخت نگهداری دارایی آماده شود.</div>
+ <button disabled>برداشت واقعی غیرفعال است</button></div>
 </section>
-
+<section class="panel" id="history">
+ <div class="card"><h2>تاریخچه</h2><p class="muted">هنوز تراکنش واقعی ثبت نشده است.</p><table><thead><tr><th>نوع</th><th>شبکه</th><th>مبلغ</th><th>وضعیت</th></tr></thead><tbody><tr><td>نمونه محاسبه</td><td>—</td><td>بدون انتقال</td><td>آزمایشی</td></tr></tbody></table></div>
+</section>
+<section class="panel" id="admin">
+ <div class="card"><h2>پنل مدیریت</h2><p>نمای مدیریتی اولیه برای طراحی رابط است.</p><div class="row"><span class="muted">کاربران ثبت‌شده</span><b>—</b></div><div class="row"><span class="muted">واریزهای تأییدشده</span><b>۰</b></div><div class="row"><span class="muted">برداشت‌های انجام‌شده</span><b>۰</b></div><div class="notice">این صفحه هنوز ورود مدیر، نقش‌های دسترسی یا اتصال دیتابیس ندارد. اطلاعات مدیریتی واقعی در مرورگر نگهداری نمی‌شود.</div></div>
+</section>
 </main>
-
-<footer>
- <strong>AFGHAN HELP</strong>
- <p>با هم می‌توانیم زندگی‌ها را تغییر دهیم.</p>
- <p>تمام حقوق محفوظ است © ۲۰۲۶</p>
-</footer>
-
+<footer>Afghan Help Investment · رابط آزمایشی · هیچ انتقال مالی انجام نمی‌شود</footer>
 <script>
-function copyNumber(){
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText("791086031")
-   .then(()=>alert("شماره کپی شد"))
-   .catch(()=>alert("کپی انجام نشد؛ شماره را دستی وارد کنید"));
- }else{
-  alert("شماره حساب: 791086031");
- }
+const amount=document.getElementById('amount'),days=document.getElementById('days');
+function update(){
+ const a=Math.max(0,Number(amount.value)||0),d=Math.max(1,Math.min(3650,Math.floor(Number(days.value)||1)));
+ const daily=a*.02,profit=daily*d;
+ document.getElementById('outDaily').textContent=daily.toFixed(2)+' USDT';
+ document.getElementById('outProfit').textContent=profit.toFixed(2)+' USDT';
+ document.getElementById('outTotal').textContent=(a+profit).toFixed(2)+' USDT';
+ document.getElementById('capital').textContent=a.toFixed(2)+' USDT';
+ document.getElementById('daily').textContent=daily.toFixed(2)+' USDT';
+ document.getElementById('monthly').textContent=(daily*30).toFixed(2)+' USDT';
 }
-
-const goal=700000;
-const collected=0;
-const remaining=Math.max(0,goal-collected);
-const percent=Math.min(100,collected/goal*100);
-
-document.getElementById("collected").textContent=
- collected.toLocaleString("fa-IR");
-document.getElementById("remaining").textContent=
- remaining.toLocaleString("fa-IR");
-document.getElementById("progressBar").style.width=percent+"%";
-document.getElementById("progressText").textContent=
- "پیشرفت پروژه: "+percent.toLocaleString("fa-IR")+"٪";
-
-document.getElementById("donationForm").addEventListener(
- "submit",function(e){
-  e.preventDefault();
-  const msg=document.getElementById("message");
-  msg.hidden=false;
-  msg.textContent=
-   "فرم شما آماده ارسال است، اما سیستم ثبت آنلاین هنوز فعال نشده است. "+
-   "لطفاً تا راه‌اندازی اتصال امن، این فرم را پرداخت تأییدشده تلقی نکنید.";
- }
-);
+amount.addEventListener('input',update);days.addEventListener('input',update);update();
+document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('[data-tab]').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');document.getElementById(btn.dataset.tab).classList.add('active');
+}));
 </script>
-
-</body>
-</html>
+</body></html>
