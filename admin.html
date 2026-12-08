@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>پنل مدیریت افغان هیلپ</title>
+  <style>
+    body {
+      background: #101010;
+      color: #f5c542;
+      font-family: sans-serif;
+      padding: 20px;
+      text-align: center;
+    }
+    .panel {
+      max-width: 420px;
+      margin: 50px auto;
+      padding: 22px;
+      border: 1px solid #b8860b;
+      border-radius: 12px;
+    }
+    input, button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 13px;
+      margin: 9px 0;
+      border-radius: 7px;
+      font-size: 16px;
+    }
+    input { border: 1px solid #b8860b; }
+    button {
+      background: #d4a928;
+      border: 0;
+      font-weight: bold;
+    }
+    #message { color: white; }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h2>افغان هیلپ</h2>
+    <h3>ورود مدیر</h3>
+    <input id="email" type="email" placeholder="ایمیل مدیر">
+    <input id="password" type="password" placeholder="رمز عبور">
+    <button id="login">ورود به پنل</button>
+    <p id="message">برای ورود، ایمیل و رمز حساب مدیر را وارد کنید.</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://onqzxpqdoxvxxjfcttyw.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_fgUrU1Gx6CajmDKQjGRDOw_3A3fjh-0";
+
+    const db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    document.getElementById("login").addEventListener("click", async () => {
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const message = document.getElementById("message");
+
+      message.textContent = "در حال بررسی...";
+      const { data, error } = await db.auth.signInWithPassword({
+        email, password
+      });
+
+      if (error) {
+        message.textContent = "ورود ناموفق بود: " + error.message;
+        return;
+      }
+
+      message.textContent = "ورود موفق بود. بررسی دسترسی مدیر...";
+
+      const { data: isAdmin, error: adminError } =
+        await db.rpc("is_admin");
+
+      if (adminError || isAdmin !== true) {
+        await db.auth.signOut();
+        message.textContent = "این حساب دسترسی مدیر ندارد.";
+        return;
+      }
+
+      message.textContent = "ورود مدیر موفق بود.";
+    });
+  </script>
+</body>
+</html>
