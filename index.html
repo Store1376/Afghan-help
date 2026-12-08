@@ -5,26 +5,68 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>افغان هیلپ | آبرسانی افغانستان</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101010;color:#fff;font-family:Tahoma,Arial,sans-serif;line-height:1.9}
-header{text-align:center;padding:35px 15px;background:#171717;border-bottom:2px solid #c9a227}
+body{
+ margin:0;
+ background:#101010;
+ color:#fff;
+ font-family:Tahoma,Arial,sans-serif;
+ line-height:1.9;
+}
+header{
+ text-align:center;
+ padding:35px 15px;
+ background:#181818;
+ border-bottom:2px solid #d4af37;
+}
 h1{color:#e5bd45;margin:0;font-size:30px}
-header p{color:#ddd;margin:8px 0}
+header p{color:#ddd}
 .hero{text-align:center;padding:30px 15px}
 .hero h2{color:#e5bd45}
 .container{max-width:850px;margin:auto;padding:15px}
-.card{background:#1d1d1d;border:1px solid #a88724;border-radius:12px;padding:20px;margin:18px 0}
+.card{
+ background:#1d1d1d;
+ border:1px solid #a88724;
+ border-radius:12px;
+ padding:20px;
+ margin:18px 0;
+}
 .card h3{color:#e5bd45;margin-top:0}
-.amount{font-size:23px;color:#e5bd45;font-weight:bold}
-.progress{height:13px;background:#444;border-radius:20px;overflow:hidden;margin:12px 0}
-.progress div{height:100%;background:#d5aa27;width:0%}
-.note{color:#ccc;font-size:14px}
+.amount{font-size:21px;color:#e5bd45;font-weight:bold}
+.progress{
+ height:13px;
+ background:#444;
+ border-radius:20px;
+ overflow:hidden;
+ margin:12px 0;
+}
+.progress div{
+ height:100%;
+ background:#d5aa27;
+}
+.note{color:#ccc;font-size:13px}
 .status{color:#e5bd45}
-footer{text-align:center;padding:25px;color:#aaa;border-top:1px solid #555;margin-top:30px}
-.error{color:#ff9b9b}
+.error{
+ color:#ff9999;
+ background:#351919;
+ padding:15px;
+ border-radius:10px;
+ direction:ltr;
+ text-align:left;
+ overflow-wrap:anywhere;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#aaa;
+ border-top:1px solid #555;
+ margin-top:30px;
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -38,7 +80,10 @@ footer{text-align:center;padding:25px;color:#aaa;border-top:1px solid #555;margi
 </section>
 
 <main class="container">
-<h2 style="color:#e5bd45;text-align:center">پروژه‌های آبرسانی</h2>
+<h2 style="color:#e5bd45;text-align:center">
+پروژه‌های آبرسانی
+</h2>
+
 <div id="projects">
 <p style="text-align:center">در حال دریافت اطلاعات پروژه‌ها...</p>
 </div>
@@ -49,89 +94,129 @@ footer{text-align:center;padding:25px;color:#aaa;border-top:1px solid #555;margi
 </footer>
 
 <script>
-const SUPABASE_URL = "https://onqzxpqdoxvxxjfcttyw.supabase.co";
-const SUPABASE_KEY = "sb_publishable_fgUrU1Gx6CajmDKQjGRDOw_3A3fjh-0";
+const SUPABASE_URL =
+"https://onqzxpqdoxvxxjfcttyw.supabase.co";
 
-async function loadProjects() {
-  const box = document.getElementById("projects");
+const SUPABASE_KEY =
+"sb_publishable_fgUrU1Gx6CajmDKQjGRDOw_3A3fjh-0";
 
-  try {
-    const response = await fetch(
-      SUPABASE_URL + "/rest/v1/well_projects?select=id,title,province,location,description,target_amount,collected_amount,status&order=id.asc",
-      {
-        headers: {
-          "apikey": SUPABASE_KEY,
-        }
-      }
-    );
+async function loadProjects(){
 
-    if (!response.ok) {
-      throw new Error("خطا در دریافت اطلاعات: " + response.status);
-    }
+ const box = document.getElementById("projects");
 
-    const projects = await response.json();
-    box.innerHTML = "";
+ try{
 
-    if (!projects.length) {
-      box.textContent = "فعلاً پروژه‌ای ثبت نشده است.";
-      return;
-    }
+  const url =
+  SUPABASE_URL +
+  "/rest/v1/well_projects?select=id,title,province,district,location,description,target_amount,collected_amount,status&order=id.asc";
 
-    projects.forEach(project => {
-      const target = Number(project.target_amount || 0);
-      const collected = Number(project.collected_amount || 0);
-      const remaining = Math.max(target - collected, 0);
-      const percent = target > 0 ? Math.min((collected / target) * 100, 100) : 0;
+  const response = await fetch(url,{
+   method:"GET",
+   headers:{
+    "apikey":SUPABASE_KEY,
+    "Accept":"application/json"
+   }
+  });
 
-      const card = document.createElement("section");
-      card.className = "card";
-
-      const title = document.createElement("h3");
-      title.textContent = project.title || "پروژه آبرسانی";
-
-      const location = document.createElement("p");
-      location.textContent = "ولایت: " + (project.province || "ثبت نشده") +
-        " | منطقه: " + (project.location || "ثبت نشده");
-
-      const description = document.createElement("p");
-      description.textContent = project.description || "";
-
-      const targetText = document.createElement("p");
-      targetText.className = "amount";
-      targetText.textContent = "هدف جمع‌آوری کمک: " + target.toLocaleString("en-US") + " افغانی";
-
-      const collectedText = document.createElement("p");
-      collectedText.textContent = "کمک تأییدشده: " + collected.toLocaleString("en-US") + " افغانی";
-
-      const remainingText = document.createElement("p");
-      remainingText.textContent = "باقی‌مانده تا هدف: " + remaining.toLocaleString("en-US") + " افغانی";
-
-      const progress = document.createElement("div");
-      progress.className = "progress";
-      const fill = document.createElement("div");
-      fill.style.width = percent + "%";
-      progress.appendChild(fill);
-
-      const status = document.createElement("p");
-      status.className = "status";
-      status.textContent = "وضعیت: " + (project.status || "در انتظار تأیید");
-
-      const note = document.createElement("p");
-      note.className = "note";
-      note.textContent = "کمک‌های نمایش‌داده‌شده باید واقعی و تأییدشده باشند. پرداخت آنلاین هنوز فعال نیست.";
-
-      card.append(title, location, description, targetText,
-        collectedText, remainingText, progress, status, note);
-      box.appendChild(card);
-    });
-
-  } catch (error) {
-    box.innerHTML = "";
-    const message = document.createElement("p");
-    message.className = "error";
-    message.textContent = "اتصال به پایگاه داده موفق نشد. لطفاً تنظیمات Supabase را بررسی کنید. " + error.message;
-    box.appendChild(message);
+  if(!response.ok){
+   const details = await response.text();
+   throw new Error(
+    "HTTP " + response.status + " : " + details
+   );
   }
+
+  const projects = await response.json();
+
+  box.innerHTML = "";
+
+  if(projects.length === 0){
+   box.textContent = "فعلاً پروژه‌ای ثبت نشده است.";
+   return;
+  }
+
+  projects.forEach(project=>{
+
+   const target = Number(project.target_amount || 0);
+   const collected = Number(project.collected_amount || 0);
+   const remaining = Math.max(target-collected,0);
+
+   const percent = target > 0
+    ? Math.min((collected/target)*100,100)
+    : 0;
+
+   const card = document.createElement("section");
+   card.className = "card";
+
+   function addText(tag, text, className){
+    const element = document.createElement(tag);
+    element.textContent = text;
+    if(className) element.className = className;
+    card.appendChild(element);
+   }
+
+   addText("h3",project.title || "پروژه آبرسانی");
+   addText("p",
+    "ولایت: " + (project.province || "ثبت نشده") +
+    " | ولسوالی/منطقه: " + (project.district || project.location || "ثبت نشده")
+   );
+
+   addText("p",project.description || "");
+
+   addText("p",
+    "هدف جمع‌آوری کمک: " +
+    target.toLocaleString("en-US") + " افغانی",
+    "amount"
+   );
+
+   addText("p",
+    "کمک تأییدشده: " +
+    collected.toLocaleString("en-US") + " افغانی"
+   );
+
+   addText("p",
+    "باقی‌مانده: " +
+    remaining.toLocaleString("en-US") + " افغانی"
+   );
+
+   const progress = document.createElement("div");
+   progress.className = "progress";
+
+   const fill = document.createElement("div");
+   fill.style.width = percent + "%";
+
+   progress.appendChild(fill);
+   card.appendChild(progress);
+
+   addText("p",
+    "وضعیت: " + (project.status || "در انتظار تأیید"),
+    "status"
+   );
+
+   addText("p",
+    "محل دقیق و برآورد فنی پروژه باید پیش از حفاری تأیید شود.",
+    "note"
+   );
+
+   addText("p",
+    "پرداخت آنلاین هنوز فعال نیست. فقط کمک‌های واقعی و تأییدشده باید ثبت شوند.",
+    "note"
+   );
+
+   box.appendChild(card);
+
+  });
+
+ }catch(error){
+
+  box.innerHTML = "";
+
+  const message = document.createElement("div");
+  message.className = "error";
+  message.textContent = error.message;
+
+  box.appendChild(message);
+
+ }
 }
 
 loadProjects();
