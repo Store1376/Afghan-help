@@ -4,225 +4,227 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>افغان هیلپ | آبرسانی افغانستان</title>
-
+<title>افغان هیلپ | Afghan Help</title>
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;
- background:#101010;
- color:#fff;
  font-family:Tahoma,Arial,sans-serif;
- line-height:1.9;
+ background:#0b0b0b;
+ color:#fff;
+ line-height:1.9
 }
 header{
- text-align:center;
- padding:35px 15px;
- background:#181818;
- border-bottom:2px solid #d4af37;
+ background:#111;
+ border-bottom:1px solid #b99443;
+ padding:20px 15px;
+ text-align:center
 }
-h1{color:#e5bd45;margin:0;font-size:30px}
-header p{color:#ddd}
-.hero{text-align:center;padding:30px 15px}
-.hero h2{color:#e5bd45}
-.container{max-width:850px;margin:auto;padding:15px}
+.logo{font-size:30px;color:#e4bd62;font-weight:bold}
+header p{margin:3px;color:#ccc}
+nav{
+ display:flex;justify-content:center;gap:22px;
+ padding:12px;flex-wrap:wrap;background:#171717
+}
+nav a{color:#e4bd62;text-decoration:none;font-size:14px}
+.hero{
+ text-align:center;padding:55px 18px;
+ background:linear-gradient(135deg,#171717,#30240d)
+}
+.hero h1{color:#edc76c;font-size:27px}
+.hero p{color:#ddd;max-width:650px;margin:15px auto}
+.btn{
+ display:inline-block;background:#d6ae50;color:#111;
+ padding:11px 23px;border-radius:7px;
+ text-decoration:none;font-weight:bold;border:0;cursor:pointer
+}
+.container{max-width:950px;margin:auto;padding:25px 15px}
+.section-title{
+ color:#e4bd62;text-align:center;margin-bottom:25px
+}
 .card{
- background:#1d1d1d;
- border:1px solid #a88724;
- border-radius:12px;
- padding:20px;
- margin:18px 0;
+ background:#171717;border:1px solid #393024;
+ border-radius:12px;padding:20px;margin-bottom:20px
 }
-.card h3{color:#e5bd45;margin-top:0}
-.amount{font-size:21px;color:#e5bd45;font-weight:bold}
+.card h3{color:#e4bd62;margin-top:0}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:12px;margin:20px 0
+}
+.stat{
+ background:#211d15;border-radius:9px;
+ padding:13px;text-align:center
+}
+.stat strong{display:block;color:#e4bd62;font-size:19px}
+.stat span{font-size:12px;color:#ccc}
 .progress{
- height:13px;
- background:#444;
- border-radius:20px;
- overflow:hidden;
- margin:12px 0;
+ height:13px;background:#393939;
+ border-radius:20px;overflow:hidden;margin:15px 0
 }
-.progress div{
- height:100%;
- background:#d5aa27;
+.progress div{height:100%;width:0;background:#d6ae50}
+.info{color:#bbb;font-size:14px}
+form{display:grid;gap:12px}
+input,select,textarea{
+ width:100%;padding:13px;background:#0c0c0c;
+ border:1px solid #51442a;color:white;
+ border-radius:7px;font-family:inherit
 }
-.note{color:#ccc;font-size:13px}
-.status{color:#e5bd45}
-.error{
- color:#ff9999;
- background:#351919;
- padding:15px;
- border-radius:10px;
- direction:ltr;
- text-align:left;
- overflow-wrap:anywhere;
+button{font-family:inherit}
+.notice{
+ background:#211d15;border-right:3px solid #d6ae50;
+ padding:13px;color:#ddd;font-size:13px
 }
 footer{
- text-align:center;
- padding:25px;
- color:#aaa;
- border-top:1px solid #555;
- margin-top:30px;
+ background:#151515;text-align:center;padding:25px;
+ color:#aaa;border-top:1px solid #393024
+}
+footer strong{color:#e4bd62}
+@media(max-width:600px){
+ .stats{grid-template-columns:1fr}
+ .hero h1{font-size:23px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-<h1>افغان هیلپ</h1>
-<p>با هم برای آبادی و آبرسانی افغانستان</p>
+ <div class="logo">افغان هیلپ</div>
+ <div>AFGHAN HELP</div>
+ <p>با هم برای ساختن فردایی بهتر</p>
 </header>
 
-<section class="hero">
-<h2>آب، زندگی است</h2>
-<p>با کمک‌های شما برای مناطق نیازمند افغانستان چاه آب آشامیدنی حفر می‌کنیم.</p>
+<nav>
+ <a href="#home">خانه</a>
+ <a href="#projects">پروژه‌ها</a>
+ <a href="#donate">کمک مالی</a>
+ <a href="#about">درباره ما</a>
+</nav>
+
+<section class="hero" id="home">
+ <h1>دست در دست هم، برای افغانستان آباد</h1>
+ <p>
+ با همکاری شما می‌توانیم آب آشامیدنی، امید و زندگی بهتر
+ را به خانواده‌های نیازمند افغانستان برسانیم.
+ </p>
+ <a class="btn" href="#projects">مشاهده پروژه‌ها</a>
 </section>
 
 <main class="container">
-<h2 style="color:#e5bd45;text-align:center">
-پروژه‌های آبرسانی
-</h2>
 
-<div id="projects">
-<p style="text-align:center">در حال دریافت اطلاعات پروژه‌ها...</p>
-</div>
+<section id="projects">
+ <h2 class="section-title">پروژه‌های کمک‌رسانی</h2>
+
+ <article class="card">
+  <h3>حفر یک حلقه چاه آب آشامیدنی در برچی</h3>
+  <p class="info">ولایت: کابل | منطقه: برچی</p>
+  <p>
+   فراهم کردن آب آشامیدنی سالم برای خانواده‌های نیازمند
+   و کمک به بهبود شرایط زندگی مردم.
+  </p>
+
+  <div class="stats">
+   <div class="stat">
+    <strong id="goal">۷۰۰٬۰۰۰</strong>
+    <span>هدف جمع‌آوری (افغانی)</span>
+   </div>
+   <div class="stat">
+    <strong id="collected">۰</strong>
+    <span>کمک تأییدشده</span>
+   </div>
+   <div class="stat">
+    <strong id="remaining">۷۰۰٬۰۰۰</strong>
+    <span>باقی‌مانده</span>
+   </div>
+  </div>
+
+  <div class="progress">
+   <div id="progressBar"></div>
+  </div>
+  <p class="info" id="percent">پیشرفت پروژه: ۰٪</p>
+  <span class="notice">وضعیت پروژه: در انتظار تأمین کمک مالی</span>
+  <p style="text-align:center;margin-top:22px">
+   <a class="btn" href="#donate">حمایت از این پروژه</a>
+  </p>
+ </article>
+</section>
+
+<section id="donate">
+ <h2 class="section-title">کمک به پروژه‌ها</h2>
+ <div class="card">
+  <h3>ثبت درخواست کمک مالی</h3>
+  <p class="info">
+   اطلاعات خود را وارد کنید. ثبت واقعی پرداخت پس از
+   اتصال سیستم پرداخت و تأیید مدیر فعال خواهد شد.
+  </p>
+  <form id="donationForm">
+   <input id="donorName" type="text"
+    placeholder="نام شما" required>
+   <input id="donorPhone" type="tel"
+    placeholder="شماره تماس" required>
+   <input id="donorAmount" type="number"
+    min="1" placeholder="مبلغ کمک به افغانی" required>
+   <select id="donorProject">
+    <option value="well-barchi">حفر چاه آب در برچی</option>
+   </select>
+   <button class="btn" type="submit">ثبت درخواست</button>
+  </form>
+  <p id="formMessage" class="notice" hidden></p>
+ </div>
+</section>
+
+<section id="about">
+ <h2 class="section-title">درباره افغان هیلپ</h2>
+ <div class="card">
+  <p>
+   افغان هیلپ یک پلتفرم برای معرفی پروژه‌های خیریه
+   و کمک‌رسانی در سراسر افغانستان است.
+  </p>
+  <p>
+   هدف ما ایجاد شفافیت در جمع‌آوری کمک‌ها و رساندن
+   کمک‌های مردمی به پروژه‌های مورد نیاز است.
+  </p>
+ </div>
+</section>
+
 </main>
 
 <footer>
-افغان هیلپ | تلاش برای رساندن آب آشامیدنی به خانواده‌های نیازمند افغانستان
+ <strong>AFGHAN HELP</strong>
+ <p>با هم می‌توانیم زندگی‌ها را تغییر دهیم.</p>
+ <p>تمام حقوق محفوظ است © ۲۰۲۶</p>
 </footer>
 
 <script>
-const SUPABASE_URL =
-"https://onqzxpqdoxvxxjfcttyw.supabase.co";
+const goal = 700000;
+const collected = 0;
 
-const SUPABASE_KEY =
-"sb_publishable_fgUrU1Gx6CajmDKQjGRDOw_3A3fjh-0";
+const remaining = Math.max(0, goal - collected);
+const percent = Math.min(100, (collected / goal) * 100);
 
-async function loadProjects(){
+document.getElementById("collected").textContent =
+ collected.toLocaleString("fa-IR");
 
- const box = document.getElementById("projects");
+document.getElementById("remaining").textContent =
+ remaining.toLocaleString("fa-IR");
 
- try{
+document.getElementById("progressBar").style.width =
+ percent + "%";
 
-  const url =
-  SUPABASE_URL +
-  "/rest/v1/well_projects?select=id,title,province,district,location,description,target_amount,collected_amount,status&order=id.asc";
+document.getElementById("percent").textContent =
+ "پیشرفت پروژه: " + percent.toLocaleString("fa-IR") + "٪";
 
-  const response = await fetch(url,{
-   method:"GET",
-   headers:{
-    "apikey":SUPABASE_KEY,
-    "Accept":"application/json"
-   }
-  });
+document.getElementById("donationForm").addEventListener(
+ "submit", function(event) {
+  event.preventDefault();
 
-  if(!response.ok){
-   const details = await response.text();
-   throw new Error(
-    "HTTP " + response.status + " : " + details
-   );
-  }
-
-  const projects = await response.json();
-
-  box.innerHTML = "";
-
-  if(projects.length === 0){
-   box.textContent = "فعلاً پروژه‌ای ثبت نشده است.";
-   return;
-  }
-
-  projects.forEach(project=>{
-
-   const target = Number(project.target_amount || 0);
-   const collected = Number(project.collected_amount || 0);
-   const remaining = Math.max(target-collected,0);
-
-   const percent = target > 0
-    ? Math.min((collected/target)*100,100)
-    : 0;
-
-   const card = document.createElement("section");
-   card.className = "card";
-
-   function addText(tag, text, className){
-    const element = document.createElement(tag);
-    element.textContent = text;
-    if(className) element.className = className;
-    card.appendChild(element);
-   }
-
-   addText("h3",project.title || "پروژه آبرسانی");
-   addText("p",
-    "ولایت: " + (project.province || "ثبت نشده") +
-    " | ولسوالی/منطقه: " + (project.district || project.location || "ثبت نشده")
-   );
-
-   addText("p",project.description || "");
-
-   addText("p",
-    "هدف جمع‌آوری کمک: " +
-    target.toLocaleString("en-US") + " افغانی",
-    "amount"
-   );
-
-   addText("p",
-    "کمک تأییدشده: " +
-    collected.toLocaleString("en-US") + " افغانی"
-   );
-
-   addText("p",
-    "باقی‌مانده: " +
-    remaining.toLocaleString("en-US") + " افغانی"
-   );
-
-   const progress = document.createElement("div");
-   progress.className = "progress";
-
-   const fill = document.createElement("div");
-   fill.style.width = percent + "%";
-
-   progress.appendChild(fill);
-   card.appendChild(progress);
-
-   addText("p",
-    "وضعیت: " + (project.status || "در انتظار تأیید"),
-    "status"
-   );
-
-   addText("p",
-    "محل دقیق و برآورد فنی پروژه باید پیش از حفاری تأیید شود.",
-    "note"
-   );
-
-   addText("p",
-    "پرداخت آنلاین هنوز فعال نیست. فقط کمک‌های واقعی و تأییدشده باید ثبت شوند.",
-    "note"
-   );
-
-   box.appendChild(card);
-
-  });
-
- }catch(error){
-
-  box.innerHTML = "";
-
-  const message = document.createElement("div");
-  message.className = "error";
-  message.textContent = error.message;
-
-  box.appendChild(message);
-
+  const message = document.getElementById("formMessage");
+  message.hidden = false;
+  message.textContent =
+   "این فرم هنوز به سیستم ثبت و تأیید پرداخت متصل نشده است. " +
+   "درخواست شما ثبت مالی نشده؛ لطفاً منتظر فعال شدن سیستم پرداخت باشید.";
  }
-}
-
-loadProjects();
+);
 </script>
 
 </body>
- <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
- <div class="cf-turnstile" data-sitekey="0x4AAAAAAGly13JNvCJTjWMi"></div>
 </html>
